@@ -1326,6 +1326,10 @@ Extracting 'guerry/guerry.prj' from '/home/runner/.cache/geodatasets/guerry.zip'
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+</code></pre></div>
+</div>
 <div class="output text_html"><style>.sk-global {
   /* Definition of color scheme common for light and dark mode */
   --sklearn-color-text: #000;
@@ -2516,7 +2520,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/100be0a03115090a52533d3f0ef4af071264d517f6b26f9510d0a841d566ae11.png" src="_images/100be0a03115090a52533d3f0ef4af071264d517f6b26f9510d0a841d566ae11.png" />
+<img alt="_images/49c185e305c9413f140a6ef926e7b9ffbea656d844df0b1183678ab8d9cb850c.png" src="_images/49c185e305c9413f140a6ef926e7b9ffbea656d844df0b1183678ab8d9cb850c.png" />
 </div>
 </div>
 <p>The local performance for such a model then looks like this.</p>
@@ -2529,7 +2533,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/e434bea2576da11b512f35e0f947a830c6f703510b7ed85c7d41335c4dfa399b.png" src="_images/e434bea2576da11b512f35e0f947a830c6f703510b7ed85c7d41335c4dfa399b.png" />
+<img alt="_images/3591c40ee63be801b4acac88936ef9b815b9cd1de82efe74b53505ab0d8b11ab.png" src="_images/3591c40ee63be801b4acac88936ef9b815b9cd1de82efe74b53505ab0d8b11ab.png" />
 </div>
 </div>
 <h2 id="adapting-the-allowed-proportion">Adapting the allowed proportion<a class="headerlink" href="#adapting-the-allowed-proportion" title="Link to this heading">¶</a></h2>
@@ -2546,10 +2550,6 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
-  warn(
-</code></pre></div>
-</div>
 <div class="output text_html"><style>.sk-global {
   /* Definition of color scheme common for light and dark mode */
   --sklearn-color-text: #000;
@@ -3519,7 +3519,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param"><a class="param-doc-link" style="text-decoration:none;">pred_</a></td>
            <td class="fitted-att-type">Series[boolean](85,)</td>
-           <td>0     False
+           <td>0      True
 1...dtype: boolean</td>
 
 
@@ -3742,7 +3742,7 @@ forceTheme('sk-container-id-2');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/19d979c7f55630d8e027025eb7f98f2729eef070e6b8493a85360bdf9f122336.png" src="_images/19d979c7f55630d8e027025eb7f98f2729eef070e6b8493a85360bdf9f122336.png" />
+<img alt="_images/3972bcb2a279ba12f911318abeb870c543fecc83fe63febb77fd77b96e624970.png" src="_images/3972bcb2a279ba12f911318abeb870c543fecc83fe63febb77fd77b96e624970.png" />
 </div>
 </div>
 <h2 id="undersampling">Undersampling<a class="headerlink" href="#undersampling" title="Link to this heading">¶</a></h2>
@@ -3765,6 +3765,10 @@ forceTheme('sk-container-id-2');</script></body></div></div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
   warn(
 </code></pre></div>
 </div>
@@ -4713,7 +4717,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param"><a class="param-doc-link" style="text-decoration:none;">oob_pred_pooled_</a></td>
            <td class="fitted-att-type">ndarray[int64](1196,)</td>
-           <td>[1,0,1,...,0,0,0]</td>
+           <td>[1,0,1,...,0,1,0]</td>
 
 
        </tr>
@@ -4727,7 +4731,7 @@ a.param-doc-link::before {
  [0.],
  ...,
  [0.],
- [0.],
+ [1.],
  [1.]]</td>
 
 
@@ -4975,7 +4979,7 @@ forceTheme('sk-container-id-3');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/087e5b8394c344c006dfd551fc8a627534700c835f7340a3c86d1cb361405167.png" src="_images/087e5b8394c344c006dfd551fc8a627534700c835f7340a3c86d1cb361405167.png" />
+<img alt="_images/79d7f7b6429741c12cf7d8d42cb9eebff63b5c10ebc84b6cc21d77ae2ae43c1a.png" src="_images/79d7f7b6429741c12cf7d8d42cb9eebff63b5c10ebc84b6cc21d77ae2ae43c1a.png" />
 </div>
 </div>
 <p>Keep in mind that for models like this one, where we use only 25 observations in each local model, undersampling can have a severe efect on the model robustness in a negative way, as it may reduce the number of observations that are actually used by quite a lot. Use with caution and ideally in situations where you rely on a larger number of neighbors.</p>
