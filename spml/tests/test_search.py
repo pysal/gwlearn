@@ -271,7 +271,7 @@ def test_bandwidth_search_accepts_model_params(sample_data):  # noqa: F811
 
     # Set some custom parameters for the model
     custom_params = {
-        "C": 0.5,
+        "alpha": 2,
         "max_iter": 500,
         "solver": "liblinear",
         "random_state": 42,
