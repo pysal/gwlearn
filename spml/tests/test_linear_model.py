@@ -30,12 +30,12 @@ def test_gwlogistic_init():
 
     # Check custom parameters
     model = GWLogisticRegression(
-        bandwidth=50, fixed=True, kernel="tricube", C=0.5, max_iter=200
+        bandwidth=50, fixed=True, kernel="tricube", alpha=2, max_iter=200
     )
     assert model.bandwidth == 50
     assert model.fixed is True
     assert model.kernel == "tricube"
-    assert model._model_kwargs["C"] == 0.5
+    assert model._model_kwargs["alpha"] == 2
     assert model._model_kwargs["max_iter"] == 200
 
 
