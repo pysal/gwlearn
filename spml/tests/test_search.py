@@ -5,10 +5,14 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
+import sklearn
+from packaging.version import Version
 from shapely.geometry import Point
 
 from spml.linear_model import GWLogisticRegression
 from spml.search import BandwidthSearch
+
+SKLEARN_GE_110 = Version(sklearn.__version__) >= Version("1.10.0rc1")
 
 
 def test_bandwidth_search_init(sample_data):
@@ -271,10 +275,13 @@ def test_bandwidth_search_accepts_model_params(sample_data):  # noqa: F811
 
     # Set some custom parameters for the model
     custom_params = {
-        "alpha": 2,
         "max_iter": 500,
         "random_state": 42,
     }
+    if SKLEARN_GE_110:
+        custom_params["alpha"] = 2
+    else:
+        custom_params["C"] = 0.5
 
     # Create search with model parameters
     search = BandwidthSearch(
