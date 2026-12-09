@@ -221,10 +221,11 @@ class BandwidthSearch:
                 self.criterion = "aicc"
             else:
                 self.criterion = "rmse"
-                if self.metrics is not None and self.criterion not in self.metrics:
-                    self.metrics.append(self.criterion)
-                else:
-                    self.metrics = [self.criterion]
+
+        if self.metrics is not None and self.criterion not in self.metrics:
+            self.metrics.append(self.criterion)
+        else:
+            self.metrics = [self.criterion]
 
         _ic_criteria = {"aicc", "aic", "bic"}
         if self.criterion in _ic_criteria and not self._supports_ic:

@@ -9,7 +9,7 @@ import sklearn
 from packaging.version import Version
 from shapely.geometry import Point
 
-from spml.linear_model import GWLogisticRegression
+from spml.linear_model import GWLinearRegression, GWLogisticRegression
 from spml.search import BandwidthSearch
 
 SKLEARN_GE_110 = Version(sklearn.__version__) >= Version("1.10.0rc1")
@@ -640,3 +640,28 @@ def test_bandwidth_search_all_models_fail_prediction_rate_criterion():
     # Score should be 0 (the prediction rate itself)
     assert (search.scores_ == 0).all()
     assert (search.metrics_["prediction_rate"] == 0).all()
+
+
+def test_criterion_added_to_metrics():
+    """
+    Custom critetion shall be always added and measured among metrics.
+    """
+    x = np.tile(np.arange(5, dtype=float), 5)
+    y = np.repeat(np.arange(5, dtype=float), 5)
+    X = pd.DataFrame({"x": x, "y": y})
+    target = pd.Series(1 + 0.4 * x - 0.3 * y + 0.05 * x * y)
+    geometry = gpd.GeoSeries(gpd.points_from_xy(x, y), crs="EPSG:3857")
+
+    search = BandwidthSearch(
+        GWLinearRegression,
+        fixed=True,
+        n_jobs=1,
+        search_method="interval",
+        min_bandwidth=4,
+        max_bandwidth=5,
+        interval=1,
+        criterion="rmse",
+    )
+    search.fit(X, target, geometry)
+
+    assert search.metrics == ["rmse"]
