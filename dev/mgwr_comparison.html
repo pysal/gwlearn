@@ -14,7 +14,7 @@
         <link rel="prev" href="sklearn_compatibility.html">
       
       
-        <link rel="next" href="references.html">
+        <link rel="next" href="validation/ball_kfold.html">
       
       
       <link rel="icon" href="_static/pysal_favicon.ico">
@@ -655,30 +655,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="references.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    <span>References</span>
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1050,7 +1026,7 @@
   
   
   <span class="md-ellipsis">
-    <span>API</span>
+    <span>Metrics</span>
     
   </span>
   
@@ -1060,6 +1036,103 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            <span>Metrics</span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metrics/area_of_applicability.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Area of Applicability</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metrics/gearygram.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>Gearygram</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    <span>API</span>
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             <span>API</span>
           </label>
@@ -1115,10 +1188,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -1131,8 +1204,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             <span>For contributors</span>
           </label>
@@ -1200,6 +1273,30 @@
   
   <span class="md-ellipsis">
     <span>Changelog</span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="references.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span>References</span>
     
   </span>
   
@@ -1361,8 +1458,8 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>spml R²: 0.7251  AICc: 2011.2
-CPU times: user 131 ms, sys: 10.3 ms, total: 141 ms
-Wall time: 2.39 s
+CPU times: user 86.9 ms, sys: 7.12 ms, total: 94 ms
+Wall time: 1.7 s
 </code></pre></div>
 </div>
 </div>
@@ -1385,8 +1482,8 @@ Wall time: 2.39 s
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>mgwr R²: 0.7251  AICc: 2011.2
-CPU times: user 29 ms, sys: 884 μs, total: 29.8 ms
-Wall time: 54.8 ms
+CPU times: user 14.5 ms, sys: 1.05 ms, total: 15.5 ms
+Wall time: 35.2 ms
 </code></pre></div>
 </div>
 </div>
@@ -1432,8 +1529,8 @@ AICc: spml=2011.20, mgwr=2011.20
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>mgwr optimal bandwidth: 70.0
-CPU times: user 153 ms, sys: 14.2 ms, total: 167 ms
-Wall time: 196 ms
+CPU times: user 69.5 ms, sys: 9.33 ms, total: 78.8 ms
+Wall time: 128 ms
 </code></pre></div>
 </div>
 </div>
@@ -1455,8 +1552,8 @@ Wall time: 196 ms
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>spml optimal bandwidth: 70
-CPU times: user 611 ms, sys: 13.7 ms, total: 625 ms
-Wall time: 1.04 s
+CPU times: user 317 ms, sys: 12 ms, total: 329 ms
+Wall time: 570 ms
 </code></pre></div>
 </div>
 </div>
