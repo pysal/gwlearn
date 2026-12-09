@@ -77,7 +77,7 @@ class BandwidthSearch:
         By default ``"aicc"`` for linear models and ``"rmse"`` for non-linear.
     metrics : list[str] | None, optional
         Additional metrics to report for each bandwidth.  Follow the same
-        conventions as ``criterion``.  By default ``None``.
+        conventions as ``criterion``, which is always evaluated.  By default ``None``.
     minimize : bool, optional
         Minimize or maximize the ``criterion``.  For information criteria and
         error metrics the optimum is the lowest value; for ``"prediction_rate"``
@@ -217,14 +217,7 @@ class BandwidthSearch:
         self.geometry = geometry
 
         if self.criterion is None:
-            if self._supports_ic:
-                self.criterion = "aicc"
-            else:
-                self.criterion = "rmse"
-                if self.metrics is not None and self.criterion not in self.metrics:
-                    self.metrics.append(self.criterion)
-                else:
-                    self.metrics = [self.criterion]
+            self.criterion = "aicc" if self._supports_ic else "rmse"
 
         _ic_criteria = {"aicc", "aic", "bic"}
         if self.criterion in _ic_criteria and not self._supports_ic:
@@ -253,6 +246,14 @@ class BandwidthSearch:
         """IC metric names included automatically when the model supports them."""
         return ["aicc", "aic", "bic"] if self._supports_ic else []
 
+    @property
+    def _metric_names(self) -> list[str]:
+        """Return metrics in report order, including the selection criterion."""
+        names = self._ic_metrics + (self.metrics or [])
+        if self.criterion is not None and self.criterion not in names:
+            names.append(self.criterion)
+        return names
+
     def _score(
         self, X: pd.DataFrame, y: pd.Series, bw: int | float
     ) -> tuple[float, list[float]]:
@@ -260,9 +261,7 @@ class BandwidthSearch:
 
         In case of invariant y in a local model, returns np.inf
         """
-        met = self._ic_metrics.copy()
-        if self.metrics is not None:
-            met += self.metrics
+        met = self._metric_names
 
         if len(np.unique(y)) == 1:
             return (np.inf, [np.nan] * len(met))
@@ -368,9 +367,7 @@ class BandwidthSearch:
         self.scores_ = pd.Series(scores, name=self.criterion)
         self.metrics_ = pd.DataFrame(
             metrics,
-            index=pd.Index(
-                self._ic_metrics + self.metrics if self.metrics else self._ic_metrics
-            ),
+            index=pd.Index(self._metric_names),
         ).T
 
     def _golden_section(self, X: pd.DataFrame, y: pd.Series, tolerance: float) -> None:
@@ -457,7 +454,5 @@ class BandwidthSearch:
         self.scores_ = pd.Series(scores)
         self.metrics_ = pd.DataFrame(
             metrics,
-            index=pd.Index(
-                self._ic_metrics + self.metrics if self.metrics else self._ic_metrics
-            ),
+            index=pd.Index(self._metric_names),
         ).T

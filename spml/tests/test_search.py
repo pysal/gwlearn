@@ -9,7 +9,7 @@ import sklearn
 from packaging.version import Version
 from shapely.geometry import Point
 
-from spml.linear_model import GWLogisticRegression
+from spml.linear_model import GWLinearRegression, GWLogisticRegression
 from spml.search import BandwidthSearch
 
 SKLEARN_GE_110 = Version(sklearn.__version__) >= Version("1.10.0rc1")
@@ -640,3 +640,37 @@ def test_bandwidth_search_all_models_fail_prediction_rate_criterion():
     # Score should be 0 (the prediction rate itself)
     assert (search.scores_ == 0).all()
     assert (search.metrics_["prediction_rate"] == 0).all()
+
+
+@pytest.mark.parametrize("search_method", ["interval", "golden_section"])
+@pytest.mark.parametrize("additional_metrics", [None, ("mae",), ("rmse", "mae")])
+def test_explicit_rmse_does_not_require_repeating_criterion(
+    search_method, additional_metrics
+):
+    """Score RMSE even when the caller only sets the selection criterion."""
+    x = np.tile(np.arange(5, dtype=float), 5)
+    y = np.repeat(np.arange(5, dtype=float), 5)
+    X = pd.DataFrame({"x": x, "y": y})
+    target = pd.Series(1 + 0.4 * x - 0.3 * y + 0.05 * x * y)
+    geometry = gpd.GeoSeries(gpd.points_from_xy(x, y), crs="EPSG:3857")
+    metrics = list(additional_metrics) if additional_metrics is not None else None
+
+    search = BandwidthSearch(
+        GWLinearRegression,
+        fixed=True,
+        n_jobs=1,
+        search_method=search_method,
+        min_bandwidth=4,
+        max_bandwidth=6,
+        interval=1,
+        criterion="rmse",
+        metrics=metrics,
+    ).fit(X, target, geometry)
+
+    assert np.isfinite(search.scores_).all()
+    np.testing.assert_allclose(search.scores_, search.metrics_["rmse"])
+    assert search.metrics_.columns.tolist().count("rmse") == 1
+    assert search.optimal_bandwidth_ == search.scores_.idxmin()
+    assert metrics == (list(additional_metrics) if additional_metrics else None)
+    if additional_metrics and "mae" in additional_metrics:
+        assert "mae" in search.metrics_
