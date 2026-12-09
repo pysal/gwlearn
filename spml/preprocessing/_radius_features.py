@@ -1,14 +1,15 @@
 """RadiusNeighborsFeatures transformer."""
 
-from typing import Callable
+import contextlib
+from collections.abc import Callable
 
 import numpy
 import pandas
-from scipy.spatial import cKDTree
+from scipy.spatial import KDTree
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.utils.validation import check_is_fitted
 
-from ._utils import _get_feature_coords, _AGG_FUNCS, _fmt_r
+from ._utils import _AGG_FUNCS, _fmt_r, _get_feature_coords
 
 
 class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
@@ -32,7 +33,7 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
         If ``False``, bands are cumulative buffers:
         ``[0, r0]``, ``[0, r1]``, ...
     metric : str, default "euclidean"
-        Distance metric passed to ``scipy.spatial.cKDTree``.
+        Distance metric passed to ``scipy.spatial.KDTree``.
 
     Notes
     -----
@@ -65,7 +66,7 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
         self.exclusive = exclusive
         self.metric = metric
 
-    def fit(self, X, y=None, geometry=None):
+    def fit(self, X, y=None, geometry=None):  # noqa: ARG002
         """Build a KD-tree over the training coordinates.
 
         Parameters
@@ -81,7 +82,7 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
         self
         """
         coords, feature_df = _get_feature_coords(X, geometry)
-        self._tree = cKDTree(coords)
+        self._tree = KDTree(coords)
         self._train_values = feature_df.to_numpy(dtype=float)
         self.feature_names_in_ = numpy.asarray(feature_df.columns)
         self.n_features_in_ = len(feature_df.columns)
@@ -111,8 +112,7 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
 
         # Cumulative neighbor lists for each radius
         neighbors_by_r = [
-            self._tree.query_ball_point(coords, r, workers=-1)
-            for r in sorted_radii
+            self._tree.query_ball_point(coords, r, workers=-1) for r in sorted_radii
         ]
 
         # Exclude self (zero-distance) from every radius list
@@ -120,24 +120,24 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
         for i in numpy.where(min_dists == 0.0)[0]:
             si = int(self_idxs[i])
             for nbrs in neighbors_by_r:
-                try:
+                with contextlib.suppress(ValueError):
                     nbrs[i].remove(si)
-                except ValueError:
-                    pass
 
         # Build per-band neighbor lists
         if self.exclusive:
             bands = [list(neighbors_by_r[0])]
             for k in range(1, len(sorted_radii)):
                 inner_sets = [set(nb) for nb in neighbors_by_r[k - 1]]
-                bands.append([
-                    [nb for nb in neighbors_by_r[k][i] if nb not in inner_sets[i]]
-                    for i in range(n)
-                ])
+                bands.append(
+                    [
+                        [nb for nb in neighbors_by_r[k][i] if nb not in inner_sets[i]]
+                        for i in range(n)
+                    ]
+                )
             inner_edges = [0] + list(sorted_radii[:-1])
             col_suffixes = [
                 f"r{_fmt_r(inn)}_{_fmt_r(out)}"
-                for inn, out in zip(inner_edges, sorted_radii)
+                for inn, out in zip(inner_edges, sorted_radii, strict=True)
             ]
         else:
             bands = neighbors_by_r
@@ -147,11 +147,13 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
         new_cols = {}
         for j, feat in enumerate(self.feature_names_in_):
             train_col = self._train_values[:, j]
-            for band_nbrs, suffix in zip(bands, col_suffixes):
-                vals = numpy.array([
-                    agg(train_col[nbrs]) if nbrs else numpy.nan  # ty:ignore[call-top-callable]
-                    for nbrs in band_nbrs
-                ])
+            for band_nbrs, suffix in zip(bands, col_suffixes, strict=True):
+                vals = numpy.array(
+                    [
+                        agg(train_col[nbrs]) if nbrs else numpy.nan  # ty:ignore[call-top-callable]
+                        for nbrs in band_nbrs
+                    ]
+                )
                 new_cols[f"{feat}_{suffix}"] = vals
 
         return pandas.concat(
@@ -162,18 +164,24 @@ class RadiusNeighborsFeatures(TransformerMixin, BaseEstimator):
     def get_feature_names_out(self, input_features=None):
         """Return output feature names for ``set_output`` compatibility."""
         check_is_fitted(self, "feature_names_in_")
+        feature_names = (
+            input_features if input_features is not None else self.feature_names_in_
+        )
         sorted_radii = sorted(self.radii)
         if self.exclusive:
             inner_edges = [0] + list(sorted_radii[:-1])
             suffixes = [
                 f"r{_fmt_r(inn)}_{_fmt_r(out)}"
-                for inn, out in zip(inner_edges, sorted_radii)
+                for inn, out in zip(inner_edges, sorted_radii, strict=True)
             ]
         else:
             suffixes = [f"r{_fmt_r(r)}" for r in sorted_radii]
 
-        names = list(self.feature_names_in_)
-        for col in self.feature_names_in_:
+        names = list(feature_names)
+        for col in feature_names:
             for suffix in suffixes:
                 names.append(f"{col}_{suffix}")
         return numpy.asarray(names, dtype=object)
+
+
+# todo: fit_transform shall be specified as we need to expose geometry there
