@@ -1423,6 +1423,12 @@ Extracting 'guerry/guerry.prj' from '/home/runner/.cache/geodatasets/guerry.zip'
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+/home/runner/micromamba/envs/py314-latest/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+</code></pre></div>
+</div>
 <div class="output text_html"><style>.sk-global {
   /* Definition of color scheme common for light and dark mode */
   --sklearn-color-text: #000;
@@ -2613,7 +2619,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/30ec3b82fe59f4257de795af4497f9bdc77a8103733f1b14e6576c810db1e160.png" src="_images/30ec3b82fe59f4257de795af4497f9bdc77a8103733f1b14e6576c810db1e160.png" />
+<img alt="_images/100be0a03115090a52533d3f0ef4af071264d517f6b26f9510d0a841d566ae11.png" src="_images/100be0a03115090a52533d3f0ef4af071264d517f6b26f9510d0a841d566ae11.png" />
 </div>
 </div>
 <p>The local performance for such a model then looks like this.</p>
@@ -2626,7 +2632,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/c791d4d6edf62e1d8aec3b6965850de8569666d776f67709f8f5eaacebd09e3f.png" src="_images/c791d4d6edf62e1d8aec3b6965850de8569666d776f67709f8f5eaacebd09e3f.png" />
+<img alt="_images/1d73f26f4cb8d8af4cc08d60f7f714c6135037945f375628f0169250113e1c42.png" src="_images/1d73f26f4cb8d8af4cc08d60f7f714c6135037945f375628f0169250113e1c42.png" />
 </div>
 </div>
 <h2 id="adapting-the-allowed-proportion">Adapting the allowed proportion<a class="headerlink" href="#adapting-the-allowed-proportion" title="Link to this heading">¶</a></h2>
@@ -3835,7 +3841,7 @@ forceTheme('sk-container-id-2');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/8618134301612f0656c9bdcdf1f7ba38b4210303cb06098bcdda728c6ca8c8d5.png" src="_images/8618134301612f0656c9bdcdf1f7ba38b4210303cb06098bcdda728c6ca8c8d5.png" />
+<img alt="_images/221ae9f3e2322c1780a24df2e03f9530638e7255f248604f4b7940819d7db14e.png" src="_images/221ae9f3e2322c1780a24df2e03f9530638e7255f248604f4b7940819d7db14e.png" />
 </div>
 </div>
 <h2 id="undersampling">Undersampling<a class="headerlink" href="#undersampling" title="Link to this heading">¶</a></h2>
@@ -4806,7 +4812,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param"><a class="param-doc-link" style="text-decoration:none;">oob_pred_pooled_</a></td>
            <td class="fitted-att-type">ndarray[int64](1196,)</td>
-           <td>[1,0,1,...,0,1,0]</td>
+           <td>[1,1,1,...,0,0,0]</td>
 
 
        </tr>
@@ -4817,7 +4823,7 @@ a.param-doc-link::before {
            <td class="fitted-att-type">ndarray[float64](1196, 1)</td>
            <td>[[1.],
  [0.],
- [0.],
+ [1.],
  ...,
  [0.],
  [0.],
@@ -5068,7 +5074,7 @@ forceTheme('sk-container-id-3');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/715f0ec248486edce6667c5b233c554ff57f9abc27a43c7de9799cbbdcaa643d.png" src="_images/715f0ec248486edce6667c5b233c554ff57f9abc27a43c7de9799cbbdcaa643d.png" />
+<img alt="_images/e5b67daed610a9813705ea15e1a46fdd56f8d2f6f2c5422f77b1ad73cd517784.png" src="_images/e5b67daed610a9813705ea15e1a46fdd56f8d2f6f2c5422f77b1ad73cd517784.png" />
 </div>
 </div>
 <p>Keep in mind that for models like this one, where we use only 25 observations in each local model, undersampling can have a severe efect on the model robustness in a negative way, as it may reduce the number of observations that are actually used by quite a lot. Use with caution and ideally in situations where you rely on a larger number of neighbors.</p>
