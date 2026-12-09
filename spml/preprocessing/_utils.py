@@ -1,16 +1,15 @@
 """Shared helpers for the preprocessing subpackage."""
 
-import numpy
-import pandas
-import geopandas
-
+import geopandas as gpd
+import numpy as np
+import pandas as pd
 
 _AGG_FUNCS = {
-    "mean":   numpy.mean,
-    "sum":    numpy.sum,
-    "median": numpy.median,
-    "min":    numpy.min,
-    "max":    numpy.max,
+    "mean": np.mean,
+    "sum": np.sum,
+    "median": np.median,
+    "min": np.min,
+    "max": np.max,
 }
 
 
@@ -21,34 +20,32 @@ def _get_feature_coords(X, geometry=None):
     excluded from *feature_df*.  Otherwise *geometry* must be provided as a
     GeoSeries, GeoDataFrame, or ``(n, 2)`` coordinate array.
     """
-    if isinstance(X, geopandas.GeoDataFrame):
+    if isinstance(X, gpd.GeoDataFrame):
         if geometry is not None:
             raise ValueError("Do not pass geometry when X is a GeoDataFrame.")
         geom = X.geometry.centroid
-        coords = numpy.column_stack([geom.x.to_numpy(), geom.y.to_numpy()])
+        coords = np.column_stack([geom.x.to_numpy(), geom.y.to_numpy()])
         feature_df = X.drop(columns=X.geometry.name)
         return coords, feature_df
 
     if geometry is None:
-        raise ValueError(
-            "geometry must be provided when X is not a GeoDataFrame."
-        )
+        raise ValueError("geometry must be provided when X is not a GeoDataFrame.")
 
-    if isinstance(geometry, geopandas.GeoDataFrame):
+    if isinstance(geometry, gpd.GeoDataFrame):
         c = geometry.geometry.centroid
-        coords = numpy.column_stack([c.x.to_numpy(), c.y.to_numpy()])
-    elif isinstance(geometry, geopandas.GeoSeries):
+        coords = np.column_stack([c.x.to_numpy(), c.y.to_numpy()])
+    elif isinstance(geometry, gpd.GeoSeries):
         c = geometry.centroid
-        coords = numpy.column_stack([c.x.to_numpy(), c.y.to_numpy()])
+        coords = np.column_stack([c.x.to_numpy(), c.y.to_numpy()])
     else:
-        arr = numpy.asarray(geometry, dtype=float)
+        arr = np.asarray(geometry, dtype=float)
         if arr.ndim != 2 or arr.shape[1] != 2:
             raise ValueError(
                 "geometry must be a GeoSeries, GeoDataFrame, or (n, 2) array."
             )
         coords = arr
 
-    feature_df = X if isinstance(X, pandas.DataFrame) else pandas.DataFrame(X)
+    feature_df = X if isinstance(X, pd.DataFrame) else pd.DataFrame(X)
     return coords, feature_df
 
 
