@@ -5,10 +5,14 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
+import sklearn
+from packaging.version import Version
 from shapely.geometry import Point
 
 from spml.linear_model import GWLogisticRegression
 from spml.search import BandwidthSearch
+
+SKLEARN_GE_110 = Version(sklearn.__version__) >= Version("1.10.0rc1")
 
 
 def test_bandwidth_search_init(sample_data):
@@ -94,21 +98,11 @@ def test_interval_search_basic(sample_data):  # noqa: F811
 
     # Check that optimal bandwidth was found
     assert hasattr(search, "optimal_bandwidth_")
-    assert (
-        search.min_bandwidth
-        <= search.optimal_bandwidth_  # ty:ignore[unsupported-operator]
-        <= search.max_bandwidth
-    )
+    assert search.min_bandwidth <= search.optimal_bandwidth_ <= search.max_bandwidth
 
     # Check the number of bandwidths tested
     expected_n_bandwidths = (
-        int(
-            (
-                search.max_bandwidth - search.min_bandwidth  # ty:ignore[unsupported-operator]
-            )
-            / search.interval
-        )
-        + 1
+        int((search.max_bandwidth - search.min_bandwidth) / search.interval) + 1
     )
     assert len(search.scores_) == expected_n_bandwidths
 
@@ -140,11 +134,7 @@ def test_golden_section_search_basic(sample_data):  # noqa: F811
 
     # Check that optimal bandwidth was found
     assert hasattr(search, "optimal_bandwidth_")
-    assert (
-        search.min_bandwidth
-        <= search.optimal_bandwidth_  # ty:ignore[unsupported-operator]
-        <= search.max_bandwidth
-    )
+    assert search.min_bandwidth <= search.optimal_bandwidth_ <= search.max_bandwidth
     # Golden section should evaluate fewer points than interval search
     assert len(search.scores_) <= search.max_iterations * 2
 
@@ -285,11 +275,13 @@ def test_bandwidth_search_accepts_model_params(sample_data):  # noqa: F811
 
     # Set some custom parameters for the model
     custom_params = {
-        "C": 0.5,
         "max_iter": 500,
-        "solver": "liblinear",
         "random_state": 42,
     }
+    if SKLEARN_GE_110:
+        custom_params["alpha"] = 2
+    else:
+        custom_params["C"] = 0.5
 
     # Create search with model parameters
     search = BandwidthSearch(
@@ -466,7 +458,7 @@ def test_maximize_custom_metric(sample_data):
     search.fit(X, y, geometry)
 
     # Check that metrics were tracked correctly
-    assert search.optimal_bandwidth_ > 400000  # ty:ignore[unsupported-operator]
+    assert search.optimal_bandwidth_ > 400000
 
 
 def test_bandwidth_search_global_invariant_y():

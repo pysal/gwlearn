@@ -151,14 +151,14 @@ def test_init_multiple_kwargs():
     clf = BaseClassifier(
         LogisticRegression,
         bandwidth=100,
-        C=0.5,
+        alpha=2,
         penalty="l2",
         solver="liblinear",
         max_iter=1000,
     )
 
     # Check that all kwargs are passed to model_kwargs
-    assert clf._model_kwargs["C"] == 0.5
+    assert clf._model_kwargs["alpha"] == 2
     assert clf._model_kwargs["penalty"] == "l2"
     assert clf._model_kwargs["solver"] == "liblinear"
     assert clf._model_kwargs["max_iter"] == 1000
