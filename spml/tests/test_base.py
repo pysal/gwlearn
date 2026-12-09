@@ -151,14 +151,14 @@ def test_init_multiple_kwargs():
     clf = BaseClassifier(
         LogisticRegression,
         bandwidth=100,
-        C=0.5,
+        alpha=2,
         penalty="l2",
         solver="liblinear",
         max_iter=1000,
     )
 
     # Check that all kwargs are passed to model_kwargs
-    assert clf._model_kwargs["C"] == 0.5
+    assert clf._model_kwargs["alpha"] == 2
     assert clf._model_kwargs["penalty"] == "l2"
     assert clf._model_kwargs["solver"] == "liblinear"
     assert clf._model_kwargs["max_iter"] == 1000
@@ -531,7 +531,7 @@ def test_fit_with_strict_option(sample_data):
     )
 
     # This should raise a ValueError due to invariant y
-    with pytest.raises(ValueError, match="y at locations .* is invariant"):
+    with pytest.raises(ValueError, match=r"y at locations .* is invariant"):
         clf.fit(X, y, geometry)
 
     # But with strict=False, it should just warn

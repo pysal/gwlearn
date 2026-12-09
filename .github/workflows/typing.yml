@@ -1,37 +1,49 @@
 ---
-name: Typing
+name: Type checking
 
-on:
-    push:
-        branches: [main]
-    pull_request:
-        branches:
-            - "*"
-    schedule:
-        - cron: "59 23 * * *"
-    workflow_dispatch:
-        inputs:
-            version:
-                description: Manual CI Run
-                default: test
-                required: false
+permissions: {}
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+  pull_request:
+    branches:
+      - "*"
+  schedule:
+    - cron: "0 0 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Manual test execution
+        default: test
+        required: false
 
 jobs:
-    ty-check:
-        name: Type checking
-        runs-on: ubuntu-latest
+  mypy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -l {0}
 
-        steps:
-            - uses: actions/checkout@v7
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # Fetch all history for all branches and tags.
+          persist-credentials: false
 
-            - name: Install uv
-              uses: astral-sh/setup-uv@v7
+      - name: setup micromamba
+        uses: mamba-org/setup-micromamba@v3.2.1
+        with:
+          environment-file: ci/py314_latest.yaml
+          create-args: >-
+            mypy
 
-            - name: Install spml
-              run: |
-                  uv venv
-                  uv pip install ty
-                  uv pip install .
+      - name: Install spml
+        run: pip install .
 
-            - name: Run checks
-              run: uv run ty check spml
+      - name: Check spml
+        run: |
+            mypy spml/ \
+            --install-types \
+            --ignore-missing-imports \
+            --non-interactive
